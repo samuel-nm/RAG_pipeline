@@ -1,7 +1,10 @@
+warnings.filterwarnings("ignore", category=DeprecationWarning)
+## this filter is for lang chain community pacakges 
+
 import os
 import warnings
+from dotenv import load_dotenv
 
-warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 import json
 from langchain_text_splitters import (
@@ -17,9 +20,11 @@ from langchain_chroma import Chroma
 from langchain_core.prompts import ChatPromptTemplate
 
 
+load_dotenv()
+
 
 embeddings = OllamaEmbeddings(
-        model="nomic-embed-text:latest", base_url="http://localhost:11434"
+        model="nomic-embed-text:latest", base_url=os.environ.get("MODEL_HOST")
     )
 
 llm = ChatOllama(model="llama3.2:1b", temperature=0)
